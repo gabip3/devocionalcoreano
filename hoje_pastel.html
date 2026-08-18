@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0B0B0C">
+<title>매일 · Hoje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Anton&family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Archivo',sans-serif;}
+
+:root{
+  --bg:#0B0B0C;--ink:#F4F1EA;--dim:rgba(244,241,234,0.55);--line:rgba(244,241,234,0.14);
+  /* pastéis */
+  --lav:#C9B6FF;--pink:#FFB3D9;--peach:#FFD6A5;
+  --card-ink:#2A1B3D;--card-dim:rgba(42,27,61,0.62);
+  --glass:rgba(255,255,255,0.06);--glass-line:rgba(255,255,255,0.14);
+}
+
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;}
+.app::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* topo */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 12px;flex-shrink:0;z-index:6;}
+.brand{font-family:'Jua',sans-serif;font-size:24px;letter-spacing:0.5px;line-height:1;}
+.brand small{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--dim);display:block;margin-top:4px;font-weight:700;}
+.tagpill{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--card-ink);background:var(--lav);padding:6px 10px;border-radius:8px;text-transform:uppercase;}
+
+/* card pastel */
+.stage{flex:1;display:flex;flex-direction:column;padding:6px 20px 0;min-height:0;overflow:hidden;}
+.card{position:relative;flex:1;min-height:0;border-radius:28px;overflow:hidden;
+  background:linear-gradient(155deg,#C9B6FF 0%, #FFB3D9 50%, #FFD6A5 100%);
+  display:flex;flex-direction:column;padding:22px;
+  box-shadow:0 22px 55px rgba(201,182,255,0.28);}
+.card::before{content:"";position:absolute;top:-28%;right:-18%;width:78%;height:78%;background:radial-gradient(closest-side,rgba(255,255,255,0.5),transparent 70%);pointer-events:none;}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;}
+.edition{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--card-dim);text-transform:uppercase;}
+.star{width:26px;height:26px;color:var(--card-ink);opacity:.85;}
+
+.vko{position:relative;z-index:2;flex:1;display:flex;align-items:center;padding:14px 0;min-height:0;}
+.vko-in{font-family:'Jua',sans-serif;color:var(--card-ink);font-size:27px;line-height:1.4;letter-spacing:0;text-align:left;word-break:keep-all;line-break:strict;}
+.vko-in .w{cursor:pointer;transition:.15s;border-radius:7px;padding:0 3px;margin:0 -1px;}
+.vko-in .w.on{background:rgba(255,255,255,0.72);box-shadow:0 2px 12px rgba(255,255,255,0.4);}
+
+.card-bot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;}
+.ref{font-family:'Anton',sans-serif;font-size:19px;letter-spacing:0.5px;color:var(--card-ink);}
+.ref small{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;display:block;color:var(--card-dim);margin-bottom:3px;}
+.play{width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;flex-shrink:0;background:var(--card-ink);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(42,27,61,0.35);}
+
+/* PT */
+.pt-block{padding:16px 2px 4px;position:relative;z-index:2;}
+.pt-label{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:8px;}
+.pt-label::before{content:"";width:16px;height:2px;background:var(--lav);}
+.vpt{font-size:17px;line-height:1.4;font-weight:600;color:var(--ink);}
+.mean{font-family:'Space Mono',monospace;font-size:12px;color:var(--lav);min-height:16px;margin-top:8px;opacity:0;transition:.2s;font-weight:700;letter-spacing:.5px;line-height:1.4;}
+.mean.show{opacity:1;}
+
+/* chips + ações */
+.foot{flex-shrink:0;padding:14px 20px 22px;}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px;-ms-overflow-style:none;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex-shrink:0;font-family:'Jua',sans-serif;font-size:17px;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:6px 13px;cursor:pointer;transition:.15s;}
+.chip.on{background:var(--lav);color:var(--card-ink);border-color:var(--lav);}
+/* modo acompanhar (Plus) */
+.along{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;height:50px;margin-bottom:11px;cursor:pointer;border-radius:14px;border:1.5px solid var(--lav);background:rgba(201,182,255,0.12);color:var(--lav);font-family:'Baloo 2',sans-serif;font-weight:600;font-size:14px;}
+.along svg{width:18px;height:18px;}
+.along .pb{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--card-ink);background:var(--lav);padding:3px 7px;border-radius:6px;text-transform:uppercase;}
+.along.playing{background:var(--lav);color:var(--card-ink);}
+.along.playing .pb{background:rgba(42,27,61,0.15);color:var(--card-ink);}
+.actions{display:flex;gap:10px;}
+.act{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:54px;border-radius:15px;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.4px;text-transform:uppercase;background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+.act.primary{background:var(--lav);color:var(--card-ink);border:none;}
+.act svg{width:18px;height:18px;}
+
+.fade{opacity:0;transform:translateY(16px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;}
+.d1{animation-delay:.04s}.d2{animation-delay:.14s}.d3{animation-delay:.26s}.d4{animation-delay:.38s}
+@keyframes rise{to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none;opacity:1;transform:none;}}
+</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매일">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</head>
+<body>
+<div class="app">
+  <div class="bar fade d1">
+    <div class="brand" style="cursor:pointer" onclick="location.href='inicio_pastel.html'">매일<small>TODOS OS DIAS © 2026</small></div>
+    <div class="tagpill">11 JUL · SEX</div>
+  </div>
+
+  <div class="stage">
+    <div class="card fade d2">
+      <div class="card-top">
+        <div class="edition" id="edition">Palavra do dia</div>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9L21.5 9l-5.7 4.3 2.2 7-6-4.4-6 4.4 2.2-7L2.5 9l7.1-.1z"/></svg>
+      </div>
+      <div class="vko"><div class="vko-in" id="vko"></div></div>
+      <div class="card-bot">
+        <div class="ref"><small>REFERÊNCIA</small><span id="ref-val">FILIPENSES 4:6</span></div>
+        <button class="play" id="play" aria-label="Ouvir"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+      </div>
+    </div>
+
+    <div class="pt-block fade d3">
+      <div class="pt-label">em português</div>
+      <div class="vpt" id="vpt">Não estejais ansiosos por coisa alguma; mas em tudo, por meio de orações e súplicas com ações de gratidão, sejam os vossos pedidos conhecidos por Deus.</div>
+      <div class="mean" id="mean"></div>
+    </div>
+  </div>
+
+  <div class="foot fade d4">
+    <div class="chips" id="chips"></div>
+    <button class="along" id="along">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span id="along-label">Acompanhar em coreano</span>
+      <span class="pb">Plus</span>
+    </button>
+    <div class="actions">
+      <button class="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Guardar</button>
+      <button class="act primary" onclick="location.href='share_pastel.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Compartilhar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== POOL de versículos (gira 1 por dia). No app final vai a 365. =====
+const POOL=[
+  {ref:'FILIPENSES 4:6', pt:'Não estejais ansiosos por coisa alguma; mas em tudo, por meio de orações e súplicas com ações de gratidão, sejam os vossos pedidos conhecidos por Deus.', words:[
+    {ko:'아무 것도',pt:'nada; coisa alguma'},{ko:'염려하지',pt:'não se preocupe'},{ko:'말고',pt:'deixe de; não'},{ko:'오직',pt:'somente'},{ko:'모든',pt:'tudo, todo'},{ko:'일에',pt:'em cada coisa'},{ko:'기도와',pt:'e oração'},{ko:'간구로',pt:'com súplica'},{ko:'너희',pt:'vós, vocês'},{ko:'구할 것을',pt:'aquilo que pedis'},{ko:'감사함으로',pt:'com gratidão'},{ko:'하나님께',pt:'a Deus'},{ko:'아뢰라',pt:'apresentai a Deus'}]},
+  {ref:'SALMOS 23:1', pt:'O SENHOR é o meu pastor; nada me faltará.', words:[
+    {ko:'여호와는',pt:'o Senhor'},{ko:'나의',pt:'meu'},{ko:'목자시니',pt:'é o (meu) pastor'},{ko:'내가',pt:'eu'},{ko:'부족함이',pt:'falta'},{ko:'없으리로다',pt:'nada me faltará'}]},
+  {ref:'1 TESSALONICENSES 5:18', pt:'Agradecei em tudo, pois essa é a vontade de Deus em Cristo Jesus para vós mesmos.', words:[
+    {ko:'범사에',pt:'em tudo'},{ko:'감사하라',pt:'dai graças'},{ko:'이는',pt:'isto (é)'},{ko:'그리스도',pt:'Cristo'},{ko:'예수',pt:'Jesus'},{ko:'안에서',pt:'em, dentro de'},{ko:'너희를',pt:'a vós'},{ko:'향하신',pt:'para convosco'},{ko:'하나님의',pt:'de Deus'},{ko:'뜻이니라',pt:'é a vontade'}]},
+];
+// escolhe pelo dia do ano -> muda a cada dia, estável durante o dia
+const _now=new Date();
+const _dia=Math.floor((_now-new Date(_now.getFullYear(),0,0))/86400000);
+const V=POOL[_dia % POOL.length];
+const words=V.words;
+const vko=document.getElementById('vko'), chips=document.getElementById('chips'), mean=document.getElementById('mean');
+document.getElementById('edition').textContent='Palavra do dia · N°'+_dia;
+document.getElementById('ref-val').textContent=V.ref;
+document.getElementById('vpt').textContent=V.pt;
+function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.78;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-')==='ko-KR');if(v)u.voice=v;speechSynthesis.speak(u);}
+function tap(i){document.querySelectorAll('.vko .w').forEach((el,j)=>el.classList.toggle('on',j===i));document.querySelectorAll('.chip').forEach((el,j)=>el.classList.toggle('on',j===i));mean.textContent=words[i].pt;mean.classList.add('show');speak(words[i].ko);}
+words.forEach((w,i)=>{
+  const s=document.createElement('span');s.className='w';s.textContent=w.ko;s.onclick=()=>tap(i);vko.appendChild(s);
+  if(i<words.length-1)vko.appendChild(document.createTextNode(' '));
+  const c=document.createElement('button');c.className='chip';c.textContent=w.ko;c.onclick=()=>tap(i);chips.appendChild(c);
+});
+document.getElementById('play').onclick=()=>speak(words.map(w=>w.ko).join(' '));
+
+// ===== Modo Acompanhar (Plus): karaokê palavra por palavra =====
+// No app final isto usa áudio pré-gravado (voz natural) + tempos por palavra,
+// tocando sem delay. Aqui é uma prévia com a voz do sistema.
+let along=false;
+const alongBtn=document.getElementById('along'), alongLabel=document.getElementById('along-label');
+function clearHi(){document.querySelectorAll('.vko .w,.chip').forEach(el=>el.classList.remove('on'));}
+function stopAlong(){along=false;alongBtn.classList.remove('playing');alongLabel.textContent='Acompanhar em coreano';if(window.speechSynthesis)speechSynthesis.cancel();clearHi();mean.classList.remove('show');}
+function playAlong(){
+  if(along){stopAlong();return;}
+  along=true;alongBtn.classList.add('playing');alongLabel.textContent='Acompanhando…';
+  let i=0;
+  (function step(){
+    if(!along||i>=words.length){stopAlong();return;}
+    document.querySelectorAll('.vko .w').forEach((el,j)=>el.classList.toggle('on',j===i));
+    document.querySelectorAll('.chip').forEach((el,j)=>el.classList.toggle('on',j===i));
+    mean.textContent=words[i].pt;mean.classList.add('show');
+    if(!window.speechSynthesis){i++;setTimeout(step,650);return;}
+    const u=new SpeechSynthesisUtterance(words[i].ko);u.lang='ko-KR';u.rate=0.8;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-')==='ko-KR');if(v)u.voice=v;
+    u.onend=()=>{i++;setTimeout(step,130);};
+    u.onerror=()=>{i++;setTimeout(step,130);};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  })();
+}
+alongBtn.onclick=playAlong;
+</script>
+</body>
+</html>

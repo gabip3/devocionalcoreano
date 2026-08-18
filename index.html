@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0B0B0C">
+<title>매일 · Início</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@500;600;700&family=Anton&family=Archivo:ital,wght@0,500;0,600;0,700;1,600&family=Cormorant+Garamond:ital,wght@1,600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Archivo',sans-serif;}
+
+:root{
+  --bg:#0B0B0C;--ink:#F4F1EA;--dim:rgba(244,241,234,0.55);--line:rgba(244,241,234,0.14);
+  --lav:#C9B6FF;--pink:#FFB3D9;--peach:#FFD6A5;
+  --card-ink:#2A1B3D;--card-dim:rgba(42,27,61,0.6);
+}
+
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow-y:auto;overflow-x:hidden;background:var(--bg);color:var(--ink);-ms-overflow-style:none;scrollbar-width:none;}
+.app::-webkit-scrollbar{display:none;}
+.app::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.04;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+.content{position:relative;z-index:2;padding:0 20px 110px;}
+
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px;}
+.brand{font-family:'Jua',sans-serif;font-size:26px;letter-spacing:0.5px;line-height:1;}
+.brand small{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);display:block;margin-top:4px;font-weight:700;}
+.streak{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--card-ink);background:var(--lav);padding:7px 11px;border-radius:9px;display:flex;align-items:center;gap:5px;}
+
+.hi{margin-top:22px;}
+.hi .eye{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--lav);text-transform:uppercase;}
+.hi h1{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:30px;line-height:1.1;letter-spacing:0;margin-top:7px;}
+.hi p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:rgba(244,241,234,0.78);margin-top:6px;font-weight:600;max-width:28ch;}
+
+/* palavra do dia · card herói */
+.today{margin-top:20px;border-radius:28px;overflow:hidden;position:relative;cursor:pointer;
+  background:linear-gradient(155deg,#C9B6FF 0%, #FFB3D9 52%, #FFD6A5 100%);
+  padding:24px;min-height:340px;display:flex;flex-direction:column;
+  box-shadow:0 24px 55px rgba(201,182,255,0.28);}
+.today::before{content:"";position:absolute;top:-22%;right:-14%;width:72%;height:72%;background:radial-gradient(closest-side,rgba(255,255,255,0.5),transparent 70%);}
+.today .tt{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;}
+.today .tt .lbl{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--card-dim);text-transform:uppercase;}
+.today .tt .star{width:24px;height:24px;color:var(--card-ink);opacity:.85;}
+.tko{position:relative;z-index:2;flex:1;display:flex;align-items:center;font-family:'Jua',sans-serif;color:var(--card-ink);font-size:30px;line-height:1.38;word-break:keep-all;margin:20px 0;}
+.today .tb{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;}
+.today .ref{font-family:'Anton',sans-serif;font-size:16px;letter-spacing:0.5px;color:var(--card-ink);}
+.open{display:flex;align-items:center;gap:7px;background:var(--card-ink);color:#fff;border:none;cursor:pointer;font-family:'Anton',sans-serif;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:11px 16px;border-radius:12px;}
+.open svg{width:15px;height:15px;}
+
+.sec{margin-top:32px;display:flex;align-items:center;gap:10px;}
+.sec h2{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim);}
+.sec::after{content:"";flex:1;height:1px;background:var(--line);}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.tile{position:relative;height:128px;border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:15px;color:var(--card-ink);}
+.tile::before{content:"";position:absolute;top:-30%;right:-20%;width:75%;height:75%;background:radial-gradient(closest-side,rgba(255,255,255,0.45),transparent 70%);pointer-events:none;}
+.tile .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;position:relative;z-index:2;}
+.tile .ic svg{width:20px;height:20px;}
+.tile .bt{position:relative;z-index:2;}
+.tile .nm{font-family:'Baloo 2',sans-serif;font-weight:600;font-size:19px;line-height:1;}
+.tile .ct{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.5px;opacity:.65;margin-top:5px;}
+
+.nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:430px;z-index:40;
+  display:flex;justify-content:space-around;align-items:center;padding:14px 24px 24px;
+  background:linear-gradient(180deg,transparent,var(--bg) 42%);}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--dim);text-transform:uppercase;}
+.nav a.on{color:var(--lav);}
+.nav svg{width:22px;height:22px;}
+
+.fade{opacity:0;transform:translateY(16px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;}
+.d1{animation-delay:.04s}.d2{animation-delay:.14s}.d3{animation-delay:.26s}.d4{animation-delay:.38s}.d5{animation-delay:.5s}
+@keyframes rise{to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none;opacity:1;transform:none;}}
+</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매일">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</head>
+<body>
+<div class="app">
+  <div class="content">
+    <div class="bar fade d1">
+      <div class="brand">매일<small>TODOS OS DIAS © 2026</small></div>
+      <div class="streak">🔥 21 DIAS</div>
+    </div>
+
+    <div class="hi fade d2">
+      <div class="eye">sexta · 11 de julho</div>
+      <h1>Bom dia, Gabi</h1>
+      <p>Que a paz de Cristo guarde o seu coração hoje.</p>
+    </div>
+
+    <div class="today fade d3" onclick="location.href='hoje_pastel.html'">
+      <div class="tt">
+        <span class="lbl" id="t-ed">Palavra de hoje</span>
+        <svg class="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9L21.5 9l-5.7 4.3 2.2 7-6-4.4-6 4.4 2.2-7L2.5 9l7.1-.1z"/></svg>
+      </div>
+      <div class="tko" id="t-ko">여호와는 나의 목자시니 내가 부족함이 없으리로다</div>
+      <div class="tb">
+        <span class="ref" id="t-ref">SALMOS 23:1</span>
+        <button class="open">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sec fade d4"><h2>pelo que seu coração pede</h2></div>
+    <div class="grid fade d4" id="grid"></div>
+  </div>
+
+  <div class="nav fade d5">
+    <a class="on" href="inicio_pastel.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Início
+    </a>
+    <a href="versiculos_pastel.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Versículos
+    </a>
+    <a href="plus_pastel.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Plus
+    </a>
+  </div>
+</div>
+
+<script>
+// versículo do dia na home (mesmo pool/rotação da tela Hoje)
+const HOJE=[
+  {ref:'FILIPENSES 4:6', ko:'아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로 너희 구할 것을 감사함으로 하나님께 아뢰라'},
+  {ref:'SALMOS 23:1', ko:'여호와는 나의 목자시니 내가 부족함이 없으리로다'},
+  {ref:'1 TESSALONICENSES 5:18', ko:'범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라'},
+];
+(function(){
+  const n=new Date();
+  const dia=Math.floor((n-new Date(n.getFullYear(),0,0))/86400000);
+  const v=HOJE[dia % HOJE.length];
+  document.getElementById('t-ko').textContent=v.ko;
+  document.getElementById('t-ref').textContent=v.ref;
+  document.getElementById('t-ed').textContent='Palavra de hoje · N°'+dia;
+})();
+
+const cats=[
+  {nm:'Paz',       grad:'linear-gradient(150deg,#C6F0D8,#A3E3C0)', ic:'<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>', n:6},
+  {nm:'Ansiedade', grad:'linear-gradient(150deg,#C9E5FF,#AECBF7)', ic:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><path d="M9 11l1.5 1.5L15 8"/>', n:6},
+  {nm:'Gratidão',  grad:'linear-gradient(150deg,#FFE7B8,#FFD095)', ic:'<circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/>', n:6},
+  {nm:'Família',   grad:'linear-gradient(150deg,#FFD6C6,#FFB6A4)', ic:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>', n:6},
+  {nm:'Oppa ♡',    grad:'linear-gradient(150deg,#FFC9E4,#FFAAD1)', ic:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/>', n:6},
+];
+const grid=document.getElementById('grid');
+cats.forEach(c=>{
+  const d=document.createElement('div');
+  d.className='tile'; d.style.background=c.grad;
+  d.innerHTML=`<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1B3D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${c.ic}</svg></div>
+    <div class="bt"><div class="nm">${c.nm}</div><div class="ct">${c.n} VERSÍCULOS</div></div>`;
+  d.onclick=()=>location.href='versiculos_pastel.html';
+  grid.appendChild(d);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#C9B6FF">
+<title>매일 · Bem-vinda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Anton&family=Archivo:ital,wght@0,500;0,700;1,600&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Space+Mono:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Archivo',sans-serif;}
+:root{--ink:#2A1B3D;--dim:rgba(42,27,61,0.62);}
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow:hidden;color:var(--ink);
+  background:linear-gradient(165deg,#C9B6FF 0%, #FFB3D9 52%, #FFD6A5 100%);display:flex;flex-direction:column;}
+.app::before{content:"";position:absolute;top:-15%;left:-10%;width:70%;height:50%;background:radial-gradient(closest-side,rgba(255,255,255,0.6),transparent 70%);pointer-events:none;}
+.app::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+.wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:0 30px;}
+.tag{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dim);padding-top:56px;text-align:center;}
+
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.logo{font-family:'Jua',sans-serif;font-size:96px;line-height:1;letter-spacing:1px;}
+.slogan{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;font-weight:600;margin-top:6px;}
+.sub{font-size:15px;color:var(--dim);margin-top:20px;max-width:24ch;line-height:1.5;font-weight:500;}
+
+.points{display:flex;flex-direction:column;gap:14px;margin:34px 0 8px;width:100%;max-width:300px;}
+.pt{display:flex;align-items:center;gap:13px;text-align:left;}
+.pt .ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pt .ic svg{width:19px;height:19px;}
+.pt span{font-size:14px;font-weight:600;line-height:1.3;}
+
+.foot{position:relative;z-index:2;padding:0 30px 42px;}
+.cta{width:100%;height:58px;border-radius:16px;border:none;cursor:pointer;background:var(--ink);color:#F4F1EA;
+  font-family:'Anton',sans-serif;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 12px 30px rgba(42,27,61,0.28);}
+.cta svg{width:17px;height:17px;}
+.skip{display:block;width:100%;text-align:center;margin-top:16px;background:none;border:none;cursor:pointer;
+  font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--dim);text-transform:uppercase;}
+
+.fade{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;}
+.d1{animation-delay:.1s}.d2{animation-delay:.24s}.d3{animation-delay:.4s}.d4{animation-delay:.56s}
+@keyframes rise{to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none;opacity:1;transform:none;}}
+</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매일">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</head>
+<body>
+<div class="app">
+  <div class="wrap">
+    <div class="tag fade d1">Todos os dias com Deus</div>
+    <div class="hero">
+      <div class="logo fade d1">매일</div>
+      <div class="slogan fade d2">Maeil</div>
+      <div class="sub fade d2">Uma palavra por dia, em português e coreano, com áudio e significado.</div>
+
+      <div class="points fade d3">
+        <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1B3D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></div><span>Ouça cada versículo em coreano</span></div>
+        <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1B3D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><span>Toque nas palavras e veja o significado</span></div>
+        <div class="pt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1B3D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></div><span>Compartilhe cards de beleza e esperança</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot fade d4">
+    <button class="cta" onclick="location.href='inicio_pastel.html'">Começar
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button class="skip" onclick="location.href='inicio_pastel.html'">já tenho o hábito, pular</button>
+  </div>
+</div>
+</body>
+</html>

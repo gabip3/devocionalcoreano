@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0B0B0C">
+<title>매일 · Amostra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@500;600;700&family=Anton&family=Archivo:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Archivo',sans-serif;}
+:root{--bg:#0B0B0C;--ink:#F4F1EA;--dim:rgba(244,241,234,0.55);--line:rgba(244,241,234,0.14);
+  --lav:#C9B6FF;--card-ink:#2A1B3D;--card-dim:rgba(42,27,61,0.6);}
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow-y:auto;overflow-x:hidden;background:var(--bg);color:var(--ink);-ms-overflow-style:none;scrollbar-width:none;}
+.app::-webkit-scrollbar{display:none;}
+.content{padding:0 20px 40px;}
+
+.head{padding:22px 0 6px;}
+.head .eye{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--lav);text-transform:uppercase;}
+.head h1{font-family:'Anton',sans-serif;font-size:36px;letter-spacing:0.5px;margin-top:6px;}
+.head p{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5;}
+.warn{display:inline-block;margin-top:10px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--card-ink);background:#FFD6A5;padding:5px 9px;border-radius:7px;text-transform:uppercase;}
+
+.card{border-radius:24px;padding:22px;margin-top:16px;color:var(--card-ink);position:relative;overflow:hidden;}
+.card::before{content:"";position:absolute;top:-24%;right:-14%;width:70%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,0.5),transparent 70%);pointer-events:none;}
+.card .rf{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--card-dim);position:relative;z-index:2;}
+.card .ko{font-family:'Jua',sans-serif;font-size:24px;line-height:1.5;word-break:keep-all;margin:12px 0 16px;position:relative;z-index:2;}
+.card .hair{height:1px;background:rgba(42,27,61,0.18);margin:0 0 14px;position:relative;z-index:2;}
+.card .pt{font-family:'Baloo 2',sans-serif;font-weight:500;font-size:15px;line-height:1.5;position:relative;z-index:2;}
+.card .bot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;position:relative;z-index:2;}
+.card .src{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--card-dim);text-transform:uppercase;}
+.hear{width:42px;height:42px;border-radius:12px;border:none;background:var(--card-ink);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hear svg{width:17px;height:17px;}
+
+.credits{margin-top:30px;padding:18px;border:1px solid var(--line);border-radius:16px;}
+.credits b{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--lav);text-transform:uppercase;}
+.credits p{font-size:12px;color:var(--dim);line-height:1.6;margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="content">
+    <div class="head">
+      <div class="eye">amostra de tom</div>
+      <h1>5 versículos</h1>
+      <p>Coreano no 개역한글 (livre) + português na Bíblia Livre / Almeida de domínio público. Toque no botão pra ouvir o coreano.</p>
+      <span class="warn">texto em validação nativa</span>
+    </div>
+
+    <div id="list"></div>
+
+    <div class="credits">
+      <b>Fontes dos textos</b>
+      <p>Coreano: 성경전서 개역한글판 (domínio público, Sociedade Bíblica Coreana).<br>
+      Português: A Bíblia Livre e Almeida (domínio público).<br>
+      Traduções sem direitos autorais. As explicações de cada palavra são conteúdo próprio do 매일.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const verses=[
+  {rf:'Filipenses 4:6', grad:'linear-gradient(150deg,#C9E5FF,#AECBF7)', src:'개역한글 · Bíblia Livre',
+   ko:'아무 것도 염려하지 말고 오직 모든 일에 기도와 간구로 너희 구할 것을 감사함으로 하나님께 아뢰라',
+   pt:'Não estejais ansiosos por coisa alguma; mas em tudo, por meio de orações e súplicas com ações de gratidão, sejam os vossos pedidos conhecidos por Deus.'},
+  {rf:'Salmos 23:1', grad:'linear-gradient(150deg,#C6F0D8,#A3E3C0)', src:'개역한글 · Almeida (DP)',
+   ko:'여호와는 나의 목자시니 내가 부족함이 없으리로다',
+   pt:'O SENHOR é o meu pastor; nada me faltará.'},
+  {rf:'João 14:27', grad:'linear-gradient(150deg,#C9B6FF,#FFB3D9)', src:'개역한글 · Almeida (DP)',
+   ko:'평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것 같지 아니하니라 너희는 마음에 근심도 말고 두려워하지도 말라',
+   pt:'Deixo-vos a paz, a minha paz vos dou; não vo-la dou como o mundo a dá. Não se turbe o vosso coração, nem se atemorize.'},
+  {rf:'1 Tessalonicenses 5:18', grad:'linear-gradient(150deg,#FFE7B8,#FFD095)', src:'개역한글 · Bíblia Livre',
+   ko:'범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라',
+   pt:'Agradecei em tudo, pois essa é a vontade de Deus em Cristo Jesus para vós mesmos.'},
+  {rf:'Isaías 41:10', grad:'linear-gradient(150deg,#FFD6C6,#FFB6A4)', src:'개역한글 · Almeida (DP)',
+   ko:'두려워 말라 내가 너와 함께 함이니라 놀라지 말라 나는 네 하나님이 됨이니라 내가 너를 굳세게 하리라 참으로 너를 도와주리라 참으로 나의 의로운 오른손으로 너를 붙들리라',
+   pt:'Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a destra da minha justiça.'},
+];
+
+function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-')==='ko-KR');if(v)u.voice=v;speechSynthesis.speak(u);}
+
+const list=document.getElementById('list');
+verses.forEach(v=>{
+  const d=document.createElement('div');
+  d.className='card'; d.style.background=v.grad;
+  d.innerHTML=`<div class="rf">${v.rf}</div>
+    <div class="ko">${v.ko}</div>
+    <div class="hair"></div>
+    <div class="pt">${v.pt}</div>
+    <div class="bot"><div class="src">${v.src}</div>
+      <button class="hear" aria-label="Ouvir"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+    </div>`;
+  d.querySelector('.hear').onclick=()=>speak(v.ko);
+  list.appendChild(d);
+});
+</script>
+</body>
+</html>

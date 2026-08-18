@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0B0B0C">
+<title>매일 · Versículos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@500;600;700&family=Anton&family=Archivo:ital,wght@0,500;0,600;0,700;1,600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Archivo',sans-serif;}
+:root{--bg:#0B0B0C;--ink:#F4F1EA;--dim:rgba(244,241,234,0.55);--line:rgba(244,241,234,0.14);
+  --lav:#C9B6FF;--card-ink:#2A1B3D;--card-dim:rgba(42,27,61,0.6);}
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow-y:auto;overflow-x:hidden;background:var(--bg);color:var(--ink);-ms-overflow-style:none;scrollbar-width:none;}
+.app::-webkit-scrollbar{display:none;}
+.content{padding:0 20px 110px;}
+
+.head{padding:22px 0 4px;}
+.head .eye{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--lav);text-transform:uppercase;}
+.head h1{font-family:'Anton',sans-serif;font-size:40px;letter-spacing:0.5px;margin-top:6px;}
+.head p{font-size:14px;color:var(--dim);margin-top:6px;}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+.tile{position:relative;height:128px;border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:15px;color:var(--card-ink);}
+.tile::before{content:"";position:absolute;top:-30%;right:-20%;width:75%;height:75%;background:radial-gradient(closest-side,rgba(255,255,255,0.45),transparent 70%);pointer-events:none;}
+.tile .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;position:relative;z-index:2;}
+.tile .ic svg{width:20px;height:20px;}
+.tile .nm{font-family:'Baloo 2',sans-serif;font-weight:600;font-size:19px;line-height:1;position:relative;z-index:2;}
+.tile .ct{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;opacity:.65;margin-top:5px;}
+
+/* COLEÇÕES PLUS */
+.secplus{display:flex;align-items:center;gap:10px;margin:30px 0 14px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim);}
+.secplus .pill{font-size:10px;color:var(--card-ink);background:var(--lav);padding:3px 8px;border-radius:6px;letter-spacing:1px;}
+.secplus::after{content:"";flex:1;height:1px;background:var(--line);}
+.packs{display:flex;flex-direction:column;gap:11px;}
+.pack{position:relative;overflow:hidden;border-radius:18px;padding:16px 17px;cursor:pointer;color:var(--card-ink);display:flex;align-items:center;gap:14px;}
+.pack::before{content:"";position:absolute;top:-40%;right:-10%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(255,255,255,0.45),transparent 70%);pointer-events:none;}
+.pack .emo{font-size:26px;position:relative;z-index:2;flex-shrink:0;}
+.pack .info{flex:1;position:relative;z-index:2;}
+.pack .nm{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;line-height:1.1;}
+.pack .ct{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;opacity:.6;margin-top:3px;}
+.pack .lk{position:relative;z-index:2;display:flex;align-items:center;gap:5px;flex-shrink:0;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--card-ink);background:rgba(255,255,255,0.55);padding:6px 9px;border-radius:9px;text-transform:uppercase;}
+.pack .lk svg{width:12px;height:12px;}
+
+/* DETALHE */
+.detail{position:absolute;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:none;padding:0 20px 60px;-ms-overflow-style:none;scrollbar-width:none;}
+.detail::-webkit-scrollbar{display:none;}
+.dbar{display:flex;align-items:center;gap:14px;padding:20px 0 10px;position:sticky;top:0;background:linear-gradient(180deg,var(--bg) 70%,transparent);z-index:2;}
+.back{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.back svg{width:20px;height:20px;}
+.dtitle{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:24px;}
+
+.featured{border-radius:24px;padding:22px;color:var(--card-ink);position:relative;overflow:hidden;margin-top:8px;}
+.featured::before{content:"";position:absolute;top:-25%;right:-15%;width:70%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,0.5),transparent 70%);}
+.featured .lbl{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--card-dim);position:relative;z-index:2;}
+.featured .fko{font-family:'Jua',sans-serif;font-size:25px;line-height:1.4;word-break:keep-all;margin:14px 0 16px;position:relative;z-index:2;}
+.featured .fb{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;}
+.featured .fref{font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.5px;}
+.fbtns{display:flex;gap:8px;}
+.fbtn{width:42px;height:42px;border-radius:12px;border:none;background:var(--card-ink);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.fbtn svg{width:17px;height:17px;}
+
+.listlbl{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin:28px 0 12px;display:flex;align-items:center;gap:10px;}
+.listlbl::after{content:"";flex:1;height:1px;background:var(--line);}
+.vrow{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer;}
+.vrow .vk{font-family:'Jua',sans-serif;font-size:19px;color:var(--ink);flex:1;line-height:1.3;word-break:keep-all;}
+.vrow.locked .vk{filter:blur(4px);opacity:.5;user-select:none;}
+.vrow .lock{display:flex;align-items:center;gap:6px;flex-shrink:0;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--card-ink);background:var(--lav);padding:5px 9px;border-radius:8px;text-transform:uppercase;}
+.vrow .lock svg{width:12px;height:12px;}
+.plusdiv{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--lav);text-transform:uppercase;}
+.plusdiv::before,.plusdiv::after{content:"";flex:1;height:1px;background:var(--line);}
+.vrow .vr{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--dim);flex-shrink:0;}
+
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:40;display:flex;justify-content:space-around;align-items:center;padding:14px 24px 24px;background:linear-gradient(180deg,transparent,var(--bg) 42%);}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--dim);text-transform:uppercase;}
+.nav a.on{color:var(--lav);}
+.nav svg{width:22px;height:22px;}
+
+.fade{opacity:0;transform:translateY(16px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards;}
+@keyframes rise{to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none;opacity:1;transform:none;}}
+</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매일">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</head>
+<body>
+<div class="app">
+  <div class="content">
+    <div class="head">
+      <div class="eye">Biblioteca</div>
+      <h1>Versículos</h1>
+      <p>escolha pelo que seu coração pede</p>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <div class="secplus"><span>coleções exclusivas</span><span class="pill">Plus</span></div>
+    <div class="packs" id="packs"></div>
+  </div>
+
+  <div class="detail" id="detail">
+    <div class="dbar">
+      <button class="back" onclick="closeCat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="dtitle" id="dtitle"></div>
+    </div>
+    <div class="featured" id="featured"></div>
+    <div class="listlbl">mais versículos</div>
+    <div id="vlist"></div>
+  </div>
+
+  <div class="nav">
+    <a href="inicio_pastel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Início</a>
+    <a class="on" href="versiculos_pastel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Versículos</a>
+    <a href="plus_pastel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Plus</a>
+  </div>
+</div>
+
+<script>
+const cats=[
+  {nm:'Paz', grad:'linear-gradient(150deg,#C6F0D8,#A3E3C0)',
+   ic:'<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>',
+   featured:{ko:'평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라',ref:'João 14:27'},
+   list:[{ko:'주께서 심지가 견고한 자를 평강에 평강으로 지키시리니',ref:'Isaías 26:3'},{ko:'너희는 마음에 근심하지 말라',ref:'João 14:1'},{ko:'내가 평안히 눕고 자기도 하리니',ref:'Salmos 4:8'},{ko:'여호와께서 자기 백성에게 힘을 주심이여 여호와께서 자기 백성에게 평강의 복을 주시리로다',ref:'Salmos 29:11'},{ko:'의의 공효는 화평이요 의의 결과는 영원한 평안과 안전이라',ref:'Isaías 32:17'}]},
+  {nm:'Ansiedade', grad:'linear-gradient(150deg,#C9E5FF,#AECBF7)',
+   ic:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><path d="M9 11l1.5 1.5L15 8"/>',
+   featured:{ko:'아무것도 염려하지 말고 다만 모든 일에 기도와 간구로 하나님께 아뢰라',ref:'Filipenses 4:6'},
+   list:[{ko:'너희 염려를 다 주께 맡기라',ref:'1 Pedro 5:7'},{ko:'두려워하지 말라 내가 너와 함께 함이라',ref:'Isaías 41:10'},{ko:'수고하고 무거운 짐 진 자들아 다 내게로 오라',ref:'Mateus 11:28'},{ko:'네 짐을 여호와께 맡겨 버리라 너를 붙드시고 의인의 요동함을 영영히 허락지 아니하시리로다',ref:'Salmos 55:22'},{ko:'그러므로 내일 일을 위하여 염려하지 말라 내일 일은 내일 염려할 것이요 한 날 괴로움은 그 날에 족하니라',ref:'Mateus 6:34'}]},
+  {nm:'Gratidão', grad:'linear-gradient(150deg,#FFE7B8,#FFD095)',
+   ic:'<circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/>',
+   featured:{ko:'범사에 감사하라 이것이 하나님의 뜻이니라',ref:'1 Tessalonicenses 5:18'},
+   list:[{ko:'여호와께 감사하라 그는 선하시며',ref:'Salmos 136:1'},{ko:'감사함으로 그 문에 들어가며',ref:'Salmos 100:4'},{ko:'이 날은 여호와께서 정하신 것이라',ref:'Salmos 118:24'},{ko:'그리스도의 평강이 너희 마음을 주장하게 하라 평강을 위하여 너희가 한 몸으로 부르심을 받았나니 또한 너희는 감사하는 자가 되라',ref:'Colossenses 3:15'},{ko:'여호와께 감사하라 그는 선하시며 그 인자하심이 영원함이로다',ref:'Salmos 107:1'}]},
+  {nm:'Família', grad:'linear-gradient(150deg,#FFD6C6,#FFB6A4)',
+   ic:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+   featured:{ko:'나와 내 집은 여호와를 섬기겠노라',ref:'Josué 24:15'},
+   list:[{ko:'마땅히 행할 길을 아이에게 가르치라',ref:'Provérbios 22:6'},{ko:'네 부모를 공경하라',ref:'Êxodo 20:12'},{ko:'자식들은 여호와의 기업이요',ref:'Salmos 127:3'},{ko:'손자는 노인의 면류관이요 아비는 자식의 영화니라',ref:'Provérbios 17:6'},{ko:'네 집 내실에 있는 네 아내는 결실한 포도나무 같으며 네 상에 둘린 자식은 어린 감람나무 같으리로다',ref:'Salmos 128:3'}]},
+  {nm:'Oppa ♡', grad:'linear-gradient(150deg,#FFC9E4,#FFAAD1)',
+   ic:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+   featured:{ko:'네 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라',ref:'Provérbios 3:5'},
+   list:[{ko:'여호와는 자기를 바라는 자에게 선을 베푸시는도다',ref:'Lamentações 3:25'},{ko:'여호와를 기다리라 강하고 담대하며',ref:'Salmos 27:14'},{ko:'또 여호와를 기뻐하라',ref:'Salmos 37:4'},{ko:'오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리의 날개치며 올라갈 것이요 달음박질하여도 곤비치 아니하겠고 걸어가도 피곤치 아니하리로다',ref:'Isaías 40:31'},{ko:'여호와 앞에 잠잠하고 참아 기다리라 자기 길이 형통하며 악한 꾀를 이루는 자를 인하여 불평하여 말지어다',ref:'Salmos 37:7'}]},
+];
+
+const grid=document.getElementById('grid');
+cats.forEach((c,i)=>{
+  const d=document.createElement('div');
+  d.className='tile'; d.style.background=c.grad;
+  d.innerHTML=`<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2A1B3D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${c.ic}</svg></div>
+    <div><div class="nm">${c.nm}</div><div class="ct">${c.list.length+1} VERSÍCULOS</div></div>`;
+  d.onclick=()=>openCat(i);
+  grid.appendChild(d);
+});
+
+// coleções exclusivas (Plus), travadas, levam ao paywall
+const packs=[
+  {emo:'💗', nm:'Espera no tempo de Deus', ct:'para o coração que aguarda', grad:'linear-gradient(150deg,#FFC9E4,#FFAAD1)', n:24},
+  {emo:'🕯️', nm:'Coração ansioso, coração em paz', ct:'quando a mente não sossega', grad:'linear-gradient(150deg,#C9E5FF,#AECBF7)', n:30},
+  {emo:'🌸', nm:'Amada por Deus', ct:'você é preciosa aos olhos d’Ele', grad:'linear-gradient(150deg,#C9B6FF,#FFB3D9)', n:27},
+  {emo:'🌿', nm:'Força pra recomeçar', ct:'todo dia é começo novo', grad:'linear-gradient(150deg,#C6F0D8,#A3E3C0)', n:21},
+];
+const packsEl=document.getElementById('packs');
+packs.forEach(p=>{
+  const el=document.createElement('div'); el.className='pack'; el.style.background=p.grad;
+  el.innerHTML=`<div class="emo">${p.emo}</div>
+    <div class="info"><div class="nm">${p.nm}</div><div class="ct">${p.n} versículos · ${p.ct}</div></div>
+    <div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Plus</div>`;
+  el.onclick=()=>location.href='plus_pastel.html';
+  packsEl.appendChild(el);
+});
+
+function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.78;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-')==='ko-KR');if(v)u.voice=v;speechSynthesis.speak(u);}
+
+function openCat(i){
+  const c=cats[i];
+  document.getElementById('dtitle').textContent=c.nm;
+  const f=document.getElementById('featured');
+  f.style.background=c.grad;
+  f.innerHTML=`<div class="lbl">versículo em destaque</div>
+    <div class="fko">${c.featured.ko}</div>
+    <div class="fb"><div class="fref">${c.featured.ref}</div>
+      <div class="fbtns">
+        <button class="fbtn" onclick="speak('${c.featured.ko}')"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+        <button class="fbtn" onclick="location.href='share_pastel.html'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></button>
+      </div>
+    </div>`;
+  const vl=document.getElementById('vlist'); vl.innerHTML='';
+  c.list.forEach(v=>{ // categorias inteiras liberadas no grátis
+    const r=document.createElement('div'); r.className='vrow';
+    r.innerHTML=`<div class="vk">${v.ko}</div><div class="vr">${v.ref}</div>`;
+    r.onclick=()=>speak(v.ko);
+    vl.appendChild(r);
+  });
+  const det=document.getElementById('detail'); det.style.display='block'; det.scrollTop=0; det.classList.remove('fade'); void det.offsetWidth; det.classList.add('fade');
+}
+function closeCat(){document.getElementById('detail').style.display='none';}
+</script>
+</body>
+</html>
