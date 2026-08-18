@@ -148,6 +148,7 @@ const vko=document.getElementById('vko'), chips=document.getElementById('chips')
 document.getElementById('edition').textContent='Palavra do dia · N°'+_dia;
 document.getElementById('ref-val').textContent=V.ref;
 document.getElementById('vpt').textContent=V.pt;
+(function(){var W=['DOM','SEG','TER','QUA','QUI','SEX','SAB'],M=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],e=document.querySelector('.tagpill');if(e)e.textContent=_now.getDate()+' '+M[_now.getMonth()]+' · '+W[_now.getDay()];})();
 function speak(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.78;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-')==='ko-KR');if(v)u.voice=v;speechSynthesis.speak(u);}
 function tap(i){document.querySelectorAll('.vko .w').forEach((el,j)=>el.classList.toggle('on',j===i));document.querySelectorAll('.chip').forEach((el,j)=>el.classList.toggle('on',j===i));mean.textContent=words[i].pt;mean.classList.add('show');speak(words[i].ko);}
 words.forEach((w,i)=>{

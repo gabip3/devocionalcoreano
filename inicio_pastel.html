@@ -135,6 +135,9 @@ const HOJE=[
 (function(){
   const n=new Date();
   const dia=Math.floor((n-new Date(n.getFullYear(),0,0))/86400000);
+  var _wd=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  var _mo=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var _eye=document.querySelector('.hi .eye'); if(_eye) _eye.textContent=_wd[n.getDay()]+' · '+n.getDate()+' de '+_mo[n.getMonth()];
   const v=HOJE[dia % HOJE.length];
   document.getElementById('t-ko').textContent=v.ko;
   document.getElementById('t-ref').textContent=v.ref;
