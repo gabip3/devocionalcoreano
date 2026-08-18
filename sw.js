@@ -1,5 +1,5 @@
 // 매일 · service worker (cache do app + offline)
-const CACHE = 'maeil-v3';
+const CACHE = 'maeil-v4';
 const SHELL = [
   'inicio_pastel.html',
   'hoje_pastel.html',
@@ -10,7 +10,8 @@ const SHELL = [
   'manifest.json',
   'icon-192.png',
   'icon-512.png',
-  'icon-512-maskable.png'
+  'icon-512-maskable.png',
+  'creditos_pastel.html'
 ];
 
 self.addEventListener('install', (e) => {

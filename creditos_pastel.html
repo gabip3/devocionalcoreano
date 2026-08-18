@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0B0B0C">
+<title>매일 · Créditos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@500;600;700&family=Anton&family=Archivo:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매일">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Archivo',sans-serif;}
+:root{--bg:#0B0B0C;--ink:#F4F1EA;--dim:rgba(244,241,234,0.55);--line:rgba(244,241,234,0.14);
+  --lav:#C9B6FF;--card-ink:#2A1B3D;}
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow-y:auto;overflow-x:hidden;background:var(--bg);color:var(--ink);-ms-overflow-style:none;scrollbar-width:none;}
+.app::-webkit-scrollbar{display:none;}
+.content{padding:0 22px 44px;}
+
+.bar{display:flex;align-items:center;gap:14px;padding:18px 0 8px;position:sticky;top:0;background:linear-gradient(180deg,var(--bg) 78%,transparent);z-index:2;}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.back svg{width:19px;height:19px;}
+.bar h1{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:23px;}
+
+.hero{text-align:center;padding:20px 0 6px;}
+.hero .logo{font-family:'Jua',sans-serif;font-size:52px;line-height:1;color:var(--lav);}
+.hero .slo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--dim);margin-top:4px;}
+
+.sec{margin-top:26px;}
+.sec .lbl{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lav);display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sec .lbl::after{content:"";flex:1;height:1px;background:var(--line);}
+
+.item{background:rgba(255,255,255,0.04);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:11px;}
+.item b{font-family:'Baloo 2',sans-serif;font-weight:600;font-size:16px;display:block;}
+.item .ko{font-family:'Jua',sans-serif;font-size:16px;color:var(--lav);margin-top:2px;}
+.item p{font-size:13px;color:var(--dim);line-height:1.55;margin-top:7px;}
+.item .tag{display:inline-block;margin-top:9px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--card-ink);background:var(--lav);padding:4px 9px;border-radius:7px;text-transform:uppercase;}
+
+.foot{text-align:center;margin-top:30px;font-family:'Space Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:1px;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="content">
+    <div class="bar">
+      <button class="back" onclick="history.length>1?history.back():location.href='inicio_pastel.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <h1>Créditos & fontes</h1>
+    </div>
+
+    <div class="hero">
+      <div class="logo">매일</div>
+      <div class="slo">Todos os dias com Deus</div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">textos bíblicos</div>
+
+      <div class="item">
+        <b>Coreano</b>
+        <div class="ko">성경전서 개역한글판</div>
+        <p>Bíblia Sagrada, versão coreana 개역한글판. Domínio público (direitos patrimoniais expirados), da Sociedade Bíblica Coreana (대한성서공회). Usada com atribuição e sem alteração do texto, respeitando os direitos morais.</p>
+        <span class="tag">domínio público</span>
+      </div>
+
+      <div class="item">
+        <b>Português</b>
+        <p>A Bíblia Livre (BLIVRE) e a tradução de João Ferreira de Almeida, ambas em domínio público.</p>
+        <span class="tag">domínio público</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">tipografia</div>
+      <div class="item">
+        <p>Jua, Baloo 2, Cormorant Garamond, Anton, Archivo e Space Mono, via Google Fonts, sob a licença SIL Open Font License.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lbl">áudio</div>
+      <div class="item">
+        <p>Leitura do coreano por síntese de voz. As explicações de cada palavra são conteúdo original do 매일.</p>
+      </div>
+    </div>
+
+    <div class="foot">
+      feito com ♡ para todos os dias<br>
+      매일 · 2026
+    </div>
+  </div>
+</div>
+</body>
+</html>
