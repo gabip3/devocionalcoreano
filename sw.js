@@ -1,16 +1,16 @@
 // 매일 · service worker (cache do app + offline)
 const CACHE = 'maeil-v1';
 const SHELL = [
-  '/inicio_pastel.html',
-  '/hoje_pastel.html',
-  '/versiculos_pastel.html',
-  '/share_pastel.html',
-  '/plus_pastel.html',
-  '/splash_pastel.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/icon-512-maskable.png'
+  'inicio_pastel.html',
+  'hoje_pastel.html',
+  'versiculos_pastel.html',
+  'share_pastel.html',
+  'plus_pastel.html',
+  'splash_pastel.html',
+  'manifest.json',
+  'icon-192.png',
+  'icon-512.png',
+  'icon-512-maskable.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (e) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match('/inicio_pastel.html'));
+      }).catch(() => caches.match('inicio_pastel.html'));
     })
   );
 });
