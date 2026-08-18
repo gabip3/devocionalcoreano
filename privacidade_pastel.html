@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0B0B0C">
+<title>매일 · Privacidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Baloo+2:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매일">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Archivo',sans-serif;}
+:root{--bg:#0B0B0C;--ink:#F4F1EA;--dim:rgba(244,241,234,0.55);--line:rgba(244,241,234,0.14);--lav:#C9B6FF;--card-ink:#2A1B3D;}
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow-y:auto;overflow-x:hidden;background:var(--bg);color:var(--ink);-ms-overflow-style:none;scrollbar-width:none;}
+.app::-webkit-scrollbar{display:none;}
+.content{padding:0 22px 44px;}
+.bar{display:flex;align-items:center;gap:14px;padding:18px 0 8px;position:sticky;top:0;background:linear-gradient(180deg,var(--bg) 78%,transparent);z-index:2;}
+.back{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.back svg{width:19px;height:19px;}
+.bar h1{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:22px;}
+.intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:rgba(244,241,234,0.85);line-height:1.5;margin:16px 0 8px;}
+.date{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--dim);text-transform:uppercase;}
+.sec{margin-top:24px;}
+.sec h2{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px;display:flex;align-items:center;gap:9px;}
+.sec h2 .n{font-family:'Space Mono',monospace;font-size:12px;color:var(--lav);}
+.sec p{font-size:14px;color:rgba(244,241,234,0.78);line-height:1.6;margin-top:8px;}
+.sec ul{margin:8px 0 0 2px;list-style:none;}
+.sec li{font-size:14px;color:rgba(244,241,234,0.78);line-height:1.55;padding-left:16px;position:relative;margin-top:6px;}
+.sec li::before{content:"·";position:absolute;left:2px;color:var(--lav);font-weight:700;}
+a.mail{color:var(--lav);text-decoration:none;font-weight:600;}
+.foot{text-align:center;margin-top:30px;font-family:'Space Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:1px;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="content">
+    <div class="bar">
+      <button class="back" onclick="history.length>1?history.back():location.href='creditos_pastel.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <h1>Política de privacidade</h1>
+    </div>
+
+    <p class="intro">Sua privacidade importa. O 매일 foi feito para ser simples e respeitoso: ele quase não coleta nada sobre você.</p>
+    <div class="date">Atualizada em 18 de agosto de 2026</div>
+
+    <div class="sec">
+      <h2><span class="n">01</span> Não pedimos cadastro</h2>
+      <p>Você usa o 매일 sem criar conta, sem login e sem informar nome, e-mail, telefone ou qualquer dado pessoal. Não coletamos essas informações.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">02</span> O que fica no seu aparelho</h2>
+      <p>Para funcionar offline e lembrar suas preferências, o app guarda alguns dados apenas no seu próprio celular (no armazenamento do navegador):</p>
+      <ul>
+        <li>Uma cópia das telas e imagens, para abrir sem internet</li>
+        <li>Suas escolhas dentro do app, como favoritos e sequência de dias</li>
+      </ul>
+      <p>Esses dados não saem do seu aparelho e não são enviados para a gente. Você pode apagá-los limpando os dados do site no navegador.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">03</span> Serviços de terceiros</h2>
+      <p>Para o app funcionar, alguns serviços externos são usados e podem registrar dados técnicos, como o endereço IP, conforme as políticas deles:</p>
+      <ul>
+        <li>Hospedagem no GitHub Pages, que entrega as páginas e pode manter registros técnicos de acesso</li>
+        <li>Google Fonts, que carrega as fontes usadas no visual</li>
+      </ul>
+      <p>Não usamos ferramentas de rastreamento, análise de comportamento nem publicidade.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">04</span> Áudio em coreano</h2>
+      <p>A leitura dos versículos usa a voz do próprio navegador ou aparelho. Nada do que você ouve ou toca é gravado ou enviado para nós.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">05</span> Pagamento</h2>
+      <p>O 매일 Plus, quando disponível, será processado por um provedor de pagamento externo. Os dados de pagamento são tratados por esse provedor; o 매일 não guarda números de cartão.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">06</span> Crianças</h2>
+      <p>O conteúdo é apropriado para todas as idades e não coleta dados de ninguém, inclusive de crianças.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">07</span> Seus direitos</h2>
+      <p>Como não guardamos dados pessoais seus, não há informação para corrigir ou excluir do nosso lado. Ainda assim, conforme a LGPD, você pode falar com a gente sobre qualquer dúvida de privacidade.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">08</span> Mudanças</h2>
+      <p>Se esta política mudar, a data no topo será atualizada. Recomendamos revisitar de vez em quando.</p>
+    </div>
+
+    <div class="sec">
+      <h2><span class="n">09</span> Contato</h2>
+      <p>Dúvidas sobre privacidade? Fale com a gente: <a class="mail" href="mailto:gabip3@gmail.com">gabip3@gmail.com</a></p>
+    </div>
+
+    <div class="foot">매일 · 2026</div>
+  </div>
+</div>
+</body>
+</html>
