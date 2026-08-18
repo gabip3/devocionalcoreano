@@ -1,5 +1,5 @@
 // 매일 · service worker (cache do app + offline)
-const CACHE = 'maeil-v1';
+const CACHE = 'maeil-v2';
 const SHELL = [
   'inicio_pastel.html',
   'hoje_pastel.html',
